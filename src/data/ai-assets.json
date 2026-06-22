@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ai-mine-scene",
+    "title": "AI生成矿山场景",
+    "subtitle": "AI-Generated Mine Scenes",
+    "description": "使用AI模型生成多种矿山地形场景，从露天矿坑到地下巷道，探索AI在地质可视化中的创作边界与审美可能。",
+    "tags": ["AI生成", "矿山场景", "地形建模", "概念设计"],
+    "year": 2024,
+    "category": "ai",
+    "link": "/lab"
+  },
+  {
+    "id": "ai-digital-twin",
+    "title": "AI驱动的数字孪生概念图",
+    "subtitle": "AI-Powered Digital Twin Concepts",
+    "description": "利用AI生成数字孪生的概念视觉方案，覆盖矿区全景映射、设备状态可视化、安全预警三维呈现等核心场景。",
+    "tags": ["AI生成", "数字孪生", "概念图", "可视化"],
+    "year": 2024,
+    "category": "ai",
+    "link": "/lab"
+  },
+  {
+    "id": "ai-design-experiment",
+    "title": "AI设计实验：风格迁移与融合",
+    "subtitle": "AI Design Experiment: Style Transfer",
+    "description": "实验性项目：将矿业工程图纸与艺术风格进行AI融合迁移，探索技术图纸的视觉叙事新范式。",
+    "tags": ["风格迁移", "实验性", "AI艺术", "叙事设计"],
+    "year": 2024,
+    "category": "ai",
+    "link": "/lab"
+  },
+  {
+    "id": "ai-terrain-generation",
+    "title": "AI地形生成算法对比",
+    "subtitle": "AI Terrain Generation Comparison",
+    "description": "对比不同AI生成算法在矿山地形建模中的表现差异，从GAN到Diffusion，从规则驱动到数据驱动。",
+    "tags": ["地形生成", "算法对比", "GAN", "Diffusion"],
+    "year": 2024,
+    "category": "ai",
+    "link": "/lab"
+  }
+]

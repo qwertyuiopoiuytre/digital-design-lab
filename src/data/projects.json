@@ -1,0 +1,42 @@
+[
+  {
+    "id": "smart-mine-dashboard",
+    "title": "智慧矿山数据看板",
+    "subtitle": "Smart Mine Dashboard",
+    "description": "基于数字孪生技术的矿山实时监控看板设计，融合地质数据可视化与安全预警系统，为矿山运营提供直观的决策支持界面。",
+    "tags": ["矿山", "数字孪生", "数据看板", "UI设计"],
+    "year": 2024,
+    "category": "project",
+    "link": "/portfolio"
+  },
+  {
+    "id": "digital-twin-visualization",
+    "title": "数字孪生三维可视化",
+    "subtitle": "Digital Twin 3D Visualization",
+    "description": "为矿区构建高精度三维数字孪生模型，实现地表地形、地下矿层、设备状态的实时映射，支持多维度交互探索。",
+    "tags": ["3D可视化", "数字孪生", "Three.js", "GIS"],
+    "year": 2024,
+    "category": "project",
+    "link": "/portfolio"
+  },
+  {
+    "id": "safety-monitoring-system",
+    "title": "矿山安全监测系统",
+    "subtitle": "Mine Safety Monitoring System",
+    "description": "设计矿山安全监测交互界面，整合气体检测、位移监测、人员定位等多源数据，实现预警响应的零延迟可视化。",
+    "tags": ["安全监测", "实时数据", "交互设计", "B端"],
+    "year": 2023,
+    "category": "project",
+    "link": "/portfolio"
+  },
+  {
+    "id": "mining-equipment-iot",
+    "title": "采矿设备IoT管理平台",
+    "subtitle": "Mining Equipment IoT Platform",
+    "description": "面向矿山设备的IoT管理平台设计，实现设备状态远程监控、维护预测、能耗分析，提升设备利用率与安全性。",
+    "tags": ["IoT", "设备管理", "预测维护", "平台设计"],
+    "year": 2023,
+    "category": "project",
+    "link": "/portfolio"
+  }
+]

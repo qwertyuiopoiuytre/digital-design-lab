@@ -1,0 +1,32 @@
+[
+  {
+    "id": "design-toolchain",
+    "title": "开源设计工具链推荐",
+    "subtitle": "Open Source Design Toolchain",
+    "description": "精选面向数字化设计场景的开源工具链，覆盖Figma替代方案、3D建模工具、数据可视化库、协作平台等。",
+    "tags": ["工具链", "开源", "设计工具", "效率"],
+    "year": 2024,
+    "category": "opensource",
+    "link": "/opensource"
+  },
+  {
+    "id": "threejs-mine-visual",
+    "title": "Three.js矿山可视化开源方案",
+    "subtitle": "Three.js Mine Visualization",
+    "description": "基于Three.js的矿山三维可视化开源项目，包含地形渲染、设备模型加载、实时数据接入等核心模块。",
+    "tags": ["Three.js", "3D可视化", "开源项目", "矿山"],
+    "year": 2024,
+    "category": "opensource",
+    "link": "/opensource"
+  },
+  {
+    "id": "tailwind-dark-theme",
+    "title": "TailwindCSS暗色主题模板",
+    "subtitle": "TailwindCSS Dark Theme Template",
+    "description": "一套面向矿业数字化产品的TailwindCSS暗色主题配置方案，包含完整的Design Token与组件示例。",
+    "tags": ["TailwindCSS", "暗色主题", "Design Token", "模板"],
+    "year": 2024,
+    "category": "opensource",
+    "link": "/opensource"
+  }
+]

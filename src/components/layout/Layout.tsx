@@ -4,6 +4,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom'
 const navItems = [
   { path: '/', label: '首页' },
   { path: '/portfolio', label: '项目资产' },
+  { path: '/about', label: '关于' },
 ]
 
 export default function Layout() {
@@ -12,56 +13,75 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-bg-primary">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-bg-primary/80 backdrop-blur-xl border-b border-border-primary">
-        <div className="container-site flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-lg bg-brand-blue/20 border border-brand-blue/40 flex items-center justify-center group-hover:bg-brand-blue/30 transition-colors">
-              <span className="text-brand-blue font-mono text-xs font-medium">Ctrl</span>
-            </div>
-            <span className="text-text-primary font-medium tracking-wide hidden sm:block text-sm">
-              Ctrl键也有烦恼
-            </span>
-          </Link>
+      {/* 苹果风格导航栏 — 居中、毛玻璃 */}
+      <header className="fixed top-0 left-0 right-0 z-50">
+        <div className="bg-bg-primary/70 backdrop-blur-xl border-b border-border-primary">
+          <div className="container-site flex items-center justify-between h-14">
+            {/* Logo */}
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <div className="w-7 h-7 rounded-lg glass-card-subtle flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                <span className="text-brand-blue font-mono text-[10px] font-semibold tracking-tighter">Ctrl</span>
+              </div>
+              <span className="text-text-primary font-semibold tracking-tight hidden sm:block text-[13px]">
+                Ctrl键也有烦恼
+              </span>
+            </Link>
 
-          <nav className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                  location.pathname === item.path
-                    ? 'text-brand-blue bg-brand-blue/10'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-bg-hover'
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+            {/* 居中导航 */}
+            <nav className="hidden md:flex items-center gap-0.5 glass-card-subtle px-2 py-1 rounded-full">
+              {navItems.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-all duration-300 ${
+                    location.pathname === item.path
+                      ? 'text-brand-blue bg-brand-blue/10'
+                      : 'text-text-secondary hover:text-text-primary'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
 
-          <button
-            className="md:hidden w-10 h-10 rounded-lg bg-bg-tertiary border border-border-secondary flex items-center justify-center text-text-secondary"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-              {menuOpen ? (
-                <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              ) : (
-                <path d="M3 5H15M3 9H15M3 13H15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              )}
-            </svg>
-          </button>
+            {/* 右侧邮箱 */}
+            <a
+              href="mailto:hello@digitallab.design"
+              className="hidden md:flex items-center gap-1.5 text-text-tertiary text-[13px] hover:text-text-primary transition-colors duration-300"
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <rect x="1" y="2.5" width="12" height="9" rx="2" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M1 4.5L7 8.5L13 4.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+              </svg>
+              联系
+            </a>
+
+            {/* 移动端菜单按钮 */}
+            <button
+              className="md:hidden w-9 h-9 rounded-full glass-card-subtle flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                {menuOpen ? (
+                  <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                ) : (
+                  <path d="M2 4.5H14M2 8H14M2 11.5H14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
 
+        {/* 移动端展开导航 */}
         {menuOpen && (
-          <div className="md:hidden bg-bg-secondary border-b border-border-primary">
-            <div className="container-site py-4 flex flex-col gap-2">
+          <div className="md:hidden bg-bg-primary/90 backdrop-blur-xl border-b border-border-primary">
+            <div className="container-site py-3 flex flex-col gap-1">
               {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
                   onClick={() => setMenuOpen(false)}
-                  className={`px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                  className={`px-4 py-3 rounded-xl text-[14px] font-medium transition-all ${
                     location.pathname === item.path
                       ? 'text-brand-blue bg-brand-blue/10'
                       : 'text-text-secondary hover:text-text-primary hover:bg-bg-hover'
@@ -70,35 +90,43 @@ export default function Layout() {
                   {item.label}
                 </Link>
               ))}
+              <a
+                href="mailto:hello@digitallab.design"
+                className="px-4 py-3 rounded-xl text-text-secondary text-[14px] hover:text-text-primary transition-colors"
+                onClick={() => setMenuOpen(false)}
+              >
+                hello@digitallab.design
+              </a>
             </div>
           </div>
         )}
       </header>
 
-      <main className="pt-16">
+      <main className="pt-14">
         <Outlet />
       </main>
 
-      <footer className="border-t border-border-primary mt-20">
-        <div className="container-site py-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 rounded-lg bg-brand-blue/20 border border-brand-blue/40 flex items-center justify-center text-brand-blue font-mono text-xs font-medium">
+      {/* 苹果风格 Footer */}
+      <footer className="border-t border-border-primary mt-32">
+        <div className="container-site py-10">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div className="md:col-span-2">
+              <div className="flex items-center gap-2.5 mb-4">
+                <div className="w-7 h-7 rounded-lg glass-card-subtle flex items-center justify-center text-brand-blue font-mono text-[10px] font-semibold tracking-tighter">
                   Ctrl
                 </div>
-                <span className="text-text-primary font-medium">Ctrl键也有烦恼</span>
+                <span className="text-text-primary font-semibold text-[13px] tracking-tight">Ctrl键也有烦恼</span>
               </div>
-              <p className="text-text-secondary text-sm leading-relaxed">
-                数字化设计实验室 — 用AI与设计，重构矿山的未来
+              <p className="text-text-secondary text-[14px] leading-relaxed max-w-sm">
+                数字化设计实验室 — 专注矿山数字化、数字孪生与数据可视化设计。
               </p>
             </div>
 
             <div>
-              <h4 className="text-text-accent text-sm font-medium mb-4">导航</h4>
+              <h4 className="text-text-accent text-[12px] font-semibold mb-3 uppercase tracking-wider">导航</h4>
               <div className="flex flex-col gap-2">
                 {navItems.map((item) => (
-                  <Link key={item.path} to={item.path} className="text-text-secondary text-sm hover:text-text-primary transition-colors">
+                  <Link key={item.path} to={item.path} className="text-text-secondary text-[14px] hover:text-text-primary transition-colors duration-300">
                     {item.label}
                   </Link>
                 ))}
@@ -106,24 +134,27 @@ export default function Layout() {
             </div>
 
             <div>
-              <h4 className="text-text-accent text-sm font-medium mb-4">联系</h4>
+              <h4 className="text-text-accent text-[12px] font-semibold mb-3 uppercase tracking-wider">联系</h4>
               <div className="flex flex-col gap-2">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-text-secondary text-sm hover:text-text-primary transition-colors">
-                  GitHub
+                <a href="mailto:hello@digitallab.design" className="text-text-secondary text-[14px] hover:text-text-primary transition-colors duration-300">
+                  hello@digitallab.design
                 </a>
-                <a href="mailto:hello@digitallab.design" className="text-text-secondary text-sm hover:text-text-primary transition-colors">
-                  邮件联系
+                <a href="tel:+8613800138000" className="text-text-secondary text-[14px] hover:text-text-primary transition-colors duration-300">
+                  +86 138-0013-8000
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-text-secondary text-[14px] hover:text-text-primary transition-colors duration-300">
+                  GitHub
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-border-primary mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-text-tertiary text-xs">
-              &copy; 2024 Ctrl键也有烦恼 · 数字化设计实验室
+          <div className="border-t border-border-primary pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-text-tertiary text-[12px]">
+              &copy; 2026 Ctrl键也有烦恼 · 数字化设计实验室
             </p>
-            <p className="text-text-tertiary text-xs font-mono">
-              v0.1.0-beta
+            <p className="text-text-tertiary text-[11px] font-mono">
+              v0.2.0
             </p>
           </div>
         </div>

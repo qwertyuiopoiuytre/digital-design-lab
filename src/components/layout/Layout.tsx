@@ -2,11 +2,8 @@ import { useState } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 
 const navItems = [
-  { path: '/', label: 'Home' },
-  { path: '/portfolio', label: 'Portfolio' },
-  { path: '/industry', label: 'Industry' },
-  { path: '/lab', label: 'Lab' },
-  { path: '/opensource', label: 'OpenSource' },
+  { path: '/', label: '首页' },
+  { path: '/portfolio', label: '项目资产' },
 ]
 
 export default function Layout() {
@@ -18,11 +15,11 @@ export default function Layout() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-bg-primary/80 backdrop-blur-xl border-b border-border-primary">
         <div className="container-site flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-lg bg-brand-blue/20 border border-brand-blue/40 flex items-center justify-center text-brand-blue font-mono text-xs font-medium group-hover:bg-brand-blue/30 transition-colors">
-              DL
+            <div className="w-8 h-8 rounded-lg bg-brand-blue/20 border border-brand-blue/40 flex items-center justify-center group-hover:bg-brand-blue/30 transition-colors">
+              <span className="text-brand-blue font-mono text-xs font-medium">Ctrl</span>
             </div>
-            <span className="text-text-primary font-medium tracking-wide hidden sm:block">
-              Digital Lab
+            <span className="text-text-primary font-medium tracking-wide hidden sm:block text-sm">
+              Ctrl键也有烦恼
             </span>
           </Link>
 
@@ -88,9 +85,9 @@ export default function Layout() {
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-8 h-8 rounded-lg bg-brand-blue/20 border border-brand-blue/40 flex items-center justify-center text-brand-blue font-mono text-xs font-medium">
-                  DL
+                  Ctrl
                 </div>
-                <span className="text-text-primary font-medium">Digital Design Lab</span>
+                <span className="text-text-primary font-medium">Ctrl键也有烦恼</span>
               </div>
               <p className="text-text-secondary text-sm leading-relaxed">
                 数字化设计实验室 — 用AI与设计，重构矿山的未来
@@ -98,9 +95,9 @@ export default function Layout() {
             </div>
 
             <div>
-              <h4 className="text-text-accent text-sm font-medium mb-4">Navigation</h4>
+              <h4 className="text-text-accent text-sm font-medium mb-4">导航</h4>
               <div className="flex flex-col gap-2">
-                {navItems.slice(1).map((item) => (
+                {navItems.map((item) => (
                   <Link key={item.path} to={item.path} className="text-text-secondary text-sm hover:text-text-primary transition-colors">
                     {item.label}
                   </Link>
@@ -109,13 +106,13 @@ export default function Layout() {
             </div>
 
             <div>
-              <h4 className="text-text-accent text-sm font-medium mb-4">Connect</h4>
+              <h4 className="text-text-accent text-sm font-medium mb-4">联系</h4>
               <div className="flex flex-col gap-2">
                 <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-text-secondary text-sm hover:text-text-primary transition-colors">
                   GitHub
                 </a>
                 <a href="mailto:hello@digitallab.design" className="text-text-secondary text-sm hover:text-text-primary transition-colors">
-                  Email
+                  邮件联系
                 </a>
               </div>
             </div>
@@ -123,7 +120,7 @@ export default function Layout() {
 
           <div className="border-t border-border-primary mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-text-tertiary text-xs">
-              &copy; 2024 Digital Design Lab. Built with React + Vite + TypeScript.
+              &copy; 2024 Ctrl键也有烦恼 · 数字化设计实验室
             </p>
             <p className="text-text-tertiary text-xs font-mono">
               v0.1.0-beta

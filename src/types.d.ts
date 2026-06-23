@@ -6,8 +6,10 @@ interface AssetItem {
   subtitle: string
   description: string
   tags: string[]
-  year: number
+  year?: number
   category: AssetCategory
+  accentColor?: string
+  mediaType?: 'image' | 'video'
   link: string
 }
 

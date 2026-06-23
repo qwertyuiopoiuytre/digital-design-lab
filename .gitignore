@@ -11,6 +11,9 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+._*
+.AppleDouble
+.LSOverride
 
 # Build
 *.tsbuildinfo

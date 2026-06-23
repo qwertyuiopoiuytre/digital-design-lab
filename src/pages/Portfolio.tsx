@@ -17,17 +17,15 @@ export default function Portfolio() {
   return (
     <div className="relative">
       <section className="container-site py-20">
-        <div className="text-center mb-10">
-          <SectionHeader
-            title="项目资产"
-            subtitle="矿山数字化 · 数字孪生 · 数据看板 · IoT平台 · 大屏设计"
-            tag="PORTFOLIO"
-            tagColor="brand-blue"
-          />
-        </div>
+        <SectionHeader
+          title="项目资产"
+          subtitle="矿山数字化 · 数字孪生 · 数据看板 · IoT平台 · 大屏设计"
+          tag="PORTFOLIO"
+          tagColor="brand-blue"
+        />
 
-        {/* 过滤器 — 苹果风格胶囊 */}
-        <div className="flex items-center gap-1 mb-8 justify-center">
+        {/* 过滤器 */}
+        <div className="flex items-center gap-1 mb-8">
           <div className="glass-card-subtle px-1.5 py-1 rounded-full inline-flex items-center gap-0.5">
             {[
               { key: 'all', label: '全部', count: projectsData.length },
@@ -55,7 +53,7 @@ export default function Portfolio() {
         </div>
 
         {/* 项目网格 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((item) => (
             <AssetCard
               key={item.id}
@@ -65,7 +63,7 @@ export default function Portfolio() {
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-10">
           <p className="text-text-tertiary text-[13px] font-mono">
             共 {filtered.length} 个项目 · 持续更新中
           </p>

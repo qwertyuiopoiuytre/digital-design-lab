@@ -54,12 +54,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
       onClick={onClose}
     >
-      {/* 遮罩 — 深色毛玻璃 */}
+      {/* 遮罩 */}
       <div className="absolute inset-0 bg-bg-primary/85 backdrop-blur-md" />
 
-      {/* 弹窗 — 玻璃态 */}
+      {/* 弹窗 */}
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-card inner-light-border"
+        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-card"
         onClick={(e) => e.stopPropagation()}
       >
         {/* 关闭按钮 */}
@@ -78,9 +78,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           style={{ aspectRatio: project.mediaType === 'video' ? '16/9' : '21/9', background: `rgba(${rgb}, 0.04)` }}
         >
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 opacity-60"
             style={{
-              background: `radial-gradient(ellipse at 30% 40%, rgba(${rgb}, 0.20) 0%, transparent 65%)`,
+              background: `radial-gradient(ellipse at 30% 40%, rgba(${rgb}, 0.12) 0%, transparent 65%)`,
             }}
           />
           <div
@@ -92,36 +92,30 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           />
 
           {project.mediaType === 'video' ? (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
               <div
-                className="w-16 h-16 rounded-full flex items-center justify-center backdrop-blur-xl"
-                style={{ background: `rgba(${rgb}, 0.15)`, border: `1px solid rgba(${rgb}, 0.35)`, boxShadow: `0 0 30px rgba(${rgb}, 0.10)` }}
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style={{ color }}>
-                  <path d="M7 5L20 12L7 19V5Z" fill="currentColor" />
-                </svg>
-              </div>
-              <div className="text-center">
-                <p className="text-text-tertiary text-[13px] font-mono mb-0.5">VIDEO PLACEHOLDER</p>
-                <p className="text-text-tertiary text-[11px]">此处将嵌入项目演示视频</p>
-              </div>
-            </div>
-          ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-              <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center backdrop-blur-xl"
+                className="w-14 h-14 rounded-full flex items-center justify-center backdrop-blur-xl"
                 style={{ background: `rgba(${rgb}, 0.10)`, border: `1px solid rgba(${rgb}, 0.25)` }}
               >
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" style={{ color }}>
-                  <rect x="3" y="5" width="16" height="12" rx="2" stroke="currentColor" strokeWidth="1.3" />
-                  <circle cx="7.5" cy="8.5" r="1.2" fill="currentColor" />
-                  <path d="M3 15L7 11.5L9.5 13L13 9L19 15" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M7 5L20 12L7 19V5Z" fill="currentColor" />
                 </svg>
               </div>
-              <div className="text-center">
-                <p className="text-text-tertiary text-[13px] font-mono mb-0.5">IMAGE PLACEHOLDER</p>
-                <p className="text-text-tertiary text-[11px]">此处将展示项目效果图</p>
+              <p className="text-text-tertiary text-[13px] font-mono">VIDEO PLACEHOLDER</p>
+            </div>
+          ) : (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <div
+                className="w-12 h-12 rounded-xl flex items-center justify-center backdrop-blur-xl"
+                style={{ background: `rgba(${rgb}, 0.08)`, border: `1px solid rgba(${rgb}, 0.18)` }}
+              >
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ color }}>
+                  <rect x="3" y="4.5" width="12" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
+                  <circle cx="6" cy="7" r="1" fill="currentColor" />
+                  <path d="M3 12L6 9.5L8 11L11 8L15 12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </div>
+              <p className="text-text-tertiary text-[13px] font-mono">IMAGE PLACEHOLDER</p>
             </div>
           )}
 
@@ -134,7 +128,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="absolute top-4 left-5">
             <span
               className="px-2.5 py-1 rounded-md text-[11px] font-medium backdrop-blur-xl"
-              style={{ background: `rgba(${rgb}, 0.10)`, border: `1px solid rgba(${rgb}, 0.25)`, color }}
+              style={{ background: `rgba(${rgb}, 0.08)`, border: `1px solid rgba(${rgb}, 0.18)`, color }}
             >
               {categoryLabel[project.category] || project.category}
             </span>
@@ -186,7 +180,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <h3 className="text-text-accent text-[11px] font-semibold mb-2 uppercase tracking-wider">媒体类型</h3>
                 <span
                   className="px-2.5 py-1 rounded-md text-[11px] font-mono"
-                  style={{ background: `rgba(${rgb}, 0.10)`, border: `1px solid rgba(${rgb}, 0.25)`, color }}
+                  style={{ background: `rgba(${rgb}, 0.08)`, border: `1px solid rgba(${rgb}, 0.18)`, color }}
                 >
                   {project.mediaType === 'video' ? '视频演示' : '图文展示'}
                 </span>
@@ -202,7 +196,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div>
                 <h3 className="text-text-accent text-[11px] font-semibold mb-2 uppercase tracking-wider">项目状态</h3>
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-brand-green" />
                   <span className="text-text-secondary text-[13px]">已完成</span>
                 </div>
               </div>

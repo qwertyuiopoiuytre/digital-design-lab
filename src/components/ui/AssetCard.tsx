@@ -48,20 +48,15 @@ export default function AssetCard({
   return (
     <div
       onClick={onClick}
-      className="group cursor-pointer glass-card-hover hover-glow inner-light-border shine-border overflow-hidden"
-      style={{
-        '--glow-color': `rgba(${rgb}, 0.12)`,
-        '--accent': color,
-        '--accent-rgb': rgb,
-      } as React.CSSProperties}
+      className="group cursor-pointer glass-card-hover overflow-hidden"
     >
-      {/* 封面区 — 玻璃态半透 */}
+      {/* 封面区 */}
       <div className="aspect-[16/10] relative overflow-hidden" style={{ background: `rgba(${rgb}, 0.04)` }}>
-        {/* 渐变光晕 */}
+        {/* 微妙的渐变 */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 opacity-60"
           style={{
-            background: `radial-gradient(ellipse at 30% 40%, rgba(${rgb}, 0.20) 0%, transparent 65%)`,
+            background: `radial-gradient(ellipse at 30% 40%, rgba(${rgb}, 0.12) 0%, transparent 65%)`,
           }}
         />
 
@@ -74,25 +69,24 @@ export default function AssetCard({
           }}
         />
 
-        {/* 中央图标 — 玻璃态 */}
+        {/* 中央图标 */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div
-            className="w-12 h-12 rounded-2xl flex items-center justify-center backdrop-blur-xl"
+            className="w-11 h-11 rounded-xl flex items-center justify-center backdrop-blur-xl"
             style={{
-              background: `rgba(${rgb}, 0.10)`,
-              border: `1px solid rgba(${rgb}, 0.25)`,
-              boxShadow: `0 0 20px rgba(${rgb}, 0.08)`,
+              background: `rgba(${rgb}, 0.08)`,
+              border: `1px solid rgba(${rgb}, 0.18)`,
             }}
           >
             {mediaType === 'video' ? (
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ color }}>
-                <path d="M5.5 4L14 9L5.5 14V4Z" fill="currentColor" />
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ color }}>
+                <path d="M5 4L13 8L5 12V4Z" fill="currentColor" />
               </svg>
             ) : (
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ color }}>
-                <rect x="3" y="5" width="12" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
-                <circle cx="6.5" cy="7.5" r="0.8" fill="currentColor" />
-                <path d="M3 11.5L6 9L8.5 10.5L11 8L15 11.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ color }}>
+                <rect x="3" y="4.5" width="10" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
+                <circle cx="5.5" cy="6.5" r="0.7" fill="currentColor" />
+                <path d="M3 10L5.5 8L7 9L9 7L13 10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
           </div>
@@ -103,8 +97,8 @@ export default function AssetCard({
           <span
             className="px-2 py-0.5 rounded-md text-[11px] font-medium backdrop-blur-xl"
             style={{
-              background: `rgba(${rgb}, 0.10)`,
-              border: `1px solid rgba(${rgb}, 0.25)`,
+              background: `rgba(${rgb}, 0.08)`,
+              border: `1px solid rgba(${rgb}, 0.18)`,
               color,
             }}
           >
@@ -118,20 +112,12 @@ export default function AssetCard({
             <span className="text-text-tertiary text-[11px] font-mono">{year}</span>
           </div>
         )}
-
-        {/* hover 光晕 */}
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          style={{
-            background: `radial-gradient(ellipse at 50% 50%, rgba(${rgb}, 0.10) 0%, transparent 50%)`,
-          }}
-        />
       </div>
 
       {/* 内容区 */}
       <div className="p-5">
         <h3 className="text-text-primary font-medium text-[15px] mb-0.5">
-          <span className="group-hover:text-[var(--accent)] transition-colors duration-300">{title}</span>
+          <span className="group-hover:text-brand-blue transition-colors duration-300">{title}</span>
         </h3>
         <p className="text-text-tertiary text-[11px] mb-3 font-mono">{subtitle}</p>
         <p className="text-text-secondary text-[13px] line-clamp-2 leading-relaxed">{description}</p>

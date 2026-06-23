@@ -55,9 +55,9 @@ export default function Home() {
       {/* ─── 粒子背景层 ─── */}
       <MineParticles />
 
-      {/* ─── Hero 第一屏 — 居中、苹果风格 ─── */}
+      {/* ─── Hero 第一屏 ─── */}
       <section className="container-site relative z-10 pt-28 pb-24 md:pt-44 md:pb-36">
-        <div className="text-center max-w-3xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto">
           {/* 状态徽章 */}
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card-subtle mb-8 fade-in-up">
             <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse" />
@@ -72,7 +72,7 @@ export default function Home() {
             数字化设计实验室
           </p>
 
-          <p className="text-text-secondary text-[17px] md:text-xl leading-relaxed mb-12 max-w-xl mx-auto fade-in-up fade-in-up-delay-3">
+          <p className="text-text-secondary text-[17px] md:text-xl leading-relaxed mb-12 fade-in-up fade-in-up-delay-3">
             用AI与设计，重构矿山的未来。探索数字孪生、三维可视化与智能设计的交叉地带。
           </p>
 
@@ -86,19 +86,15 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 数据统计 — 玻璃态卡片 */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-20 md:mt-28 max-w-3xl mx-auto">
+        {/* 数据统计 */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-20 md:mt-28">
           {[
             { value: '8+', label: '项目案例', color: '#0a84ff' },
             { value: '5年+', label: '行业经验', color: '#64d2ff' },
             { value: '10+', label: '合作企业', color: '#bf5af2' },
             { value: '100%', label: '交付率', color: '#30d158' },
           ].map((stat) => (
-            <div
-              key={stat.label}
-              className="glass-card-hover hover-glow inner-light-border p-5 text-center"
-              style={{ '--glow-color': `rgba(${hexToRgbStr(stat.color)}, 0.10)` } as React.CSSProperties}
-            >
+            <div key={stat.label} className="glass-card-hover p-5 text-center">
               <div className="text-2xl md:text-3xl font-semibold font-mono tracking-tight mb-1" style={{ color: stat.color }}>
                 {stat.value}
               </div>
@@ -108,18 +104,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── 项目资产 — 居中 ─── */}
+      {/* ─── 项目资产 ─── */}
       <section className="container-site relative z-10 py-20">
-        <div className="text-center mb-10">
-          <SectionHeader
-            title="项目资产"
-            subtitle="传统作品集 — 矿山数字化、数字孪生、数据看板"
-            tag="PORTFOLIO"
-            tagColor="brand-blue"
-          />
-        </div>
+        <SectionHeader
+          title="项目资产"
+          subtitle="传统作品集 — 矿山数字化、数字孪生、数据看板"
+          tag="PORTFOLIO"
+          tagColor="brand-blue"
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
           {previewProjects.map((item) => (
             <AssetCard
               key={item.id}
@@ -131,17 +125,16 @@ export default function Home() {
           {/* 第六个：查看更多 */}
           <Link
             to="/portfolio"
-            className="group glass-card-hover hover-glow inner-light-border flex flex-col items-center justify-center min-h-[320px] cursor-pointer"
-            style={{ '--glow-color': 'rgba(10, 132, 255, 0.10)' } as React.CSSProperties}
+            className="group glass-card-hover flex flex-col items-center justify-center min-h-[280px] cursor-pointer"
           >
-            <div className="relative flex flex-col items-center gap-4 p-8 text-center">
-              <div className="w-14 h-14 rounded-2xl glass-card-subtle flex items-center justify-center group-hover:scale-110 transition-transform duration-400">
-                <svg width="22" height="22" viewBox="0 0 22 22" fill="none" className="text-brand-blue">
-                  <path d="M11 4V18M4 11H18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <div className="flex flex-col items-center gap-4 text-center">
+              <div className="w-12 h-12 rounded-xl glass-card-subtle flex items-center justify-center group-hover:bg-bg-hover transition-all duration-300">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-brand-blue">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
               </div>
               <div>
-                <p className="text-text-primary font-medium text-base mb-1">查看全部项目</p>
+                <p className="text-text-primary font-medium text-[15px] mb-1">查看全部项目</p>
                 <p className="text-text-tertiary text-[13px]">
                   还有 {projectsData.length - PREVIEW_COUNT} 个项目等你探索
                 </p>
@@ -159,24 +152,18 @@ export default function Home() {
 
       {/* ─── 设计理念 ─── */}
       <section className="container-site relative z-10 py-20">
-        <div className="text-center mb-10">
-          <SectionHeader
-            title="设计理念"
-            subtitle="驱动我思考与创作的核心原则"
-            tag="PRINCIPLES"
-            tagColor="brand-green"
-          />
-        </div>
+        <SectionHeader
+          title="设计理念"
+          subtitle="驱动我思考与创作的核心原则"
+          tag="PRINCIPLES"
+          tagColor="brand-green"
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
           {principles.map((p) => (
-            <div
-              key={p.title}
-              className="glass-card-hover hover-glow inner-light-border p-6 flex gap-4 group"
-              style={{ '--glow-color': `rgba(${hexToRgbStr(p.color)}, 0.10)` } as React.CSSProperties}
-            >
+            <div key={p.title} className="glass-card-hover p-6 flex gap-4 group">
               <div
-                className="flex-shrink-0 w-10 h-10 rounded-xl glass-card-subtle flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
+                className="flex-shrink-0 w-10 h-10 rounded-xl glass-card-subtle flex items-center justify-center group-hover:bg-bg-hover transition-all duration-300"
                 style={{ color: p.color }}
               >
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -194,22 +181,16 @@ export default function Home() {
 
       {/* ─── 技能矩阵 ─── */}
       <section className="container-site relative z-10 py-20">
-        <div className="text-center mb-10">
-          <SectionHeader
-            title="技能矩阵"
-            subtitle="专注领域的能力深度与覆盖"
-            tag="SKILLS"
-            tagColor="brand-purple"
-          />
-        </div>
+        <SectionHeader
+          title="技能矩阵"
+          subtitle="专注领域的能力深度与覆盖"
+          tag="SKILLS"
+          tagColor="brand-purple"
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-8">
           {skills.map((skill) => (
-            <div
-              key={skill.name}
-              className="glass-card-hover hover-glow inner-light-border p-5"
-              style={{ '--glow-color': `rgba(${hexToRgbStr(skill.color)}, 0.08)` } as React.CSSProperties}
-            >
+            <div key={skill.name} className="glass-card-hover p-5">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-text-primary text-[14px] font-medium">{skill.name}</span>
                 <span className="text-text-tertiary text-[12px] font-mono" style={{ color: skill.color }}>
@@ -221,7 +202,7 @@ export default function Home() {
                   className="h-full rounded-full transition-all duration-1000"
                   style={{
                     width: `${skill.level}%`,
-                    background: `linear-gradient(90deg, rgba(${hexToRgbStr(skill.color)}, 0.5), ${skill.color})`,
+                    background: `linear-gradient(90deg, rgba(${hexToRgbStr(skill.color)}, 0.4), ${skill.color})`,
                   }}
                 />
               </div>
@@ -232,7 +213,7 @@ export default function Home() {
 
       {/* ─── CTA ─── */}
       <section className="container-site relative z-10 py-24">
-        <div className="text-center max-w-xl mx-auto">
+        <div className="glass-card p-10 md:p-14">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card-subtle mb-6">
             <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse" />
             <span className="text-text-tertiary text-[12px] font-mono">开放合作中</span>
@@ -241,10 +222,10 @@ export default function Home() {
           <h2 className="text-text-primary text-2xl md:text-4xl font-semibold tracking-tight mb-4">
             一起探索数字化设计的未来
           </h2>
-          <p className="text-text-secondary text-[17px] leading-relaxed mb-10">
+          <p className="text-text-secondary text-[17px] leading-relaxed mb-10 max-w-lg">
             如果你对矿山数字化、数字孪生或 AI 辅助设计感兴趣，欢迎联系我。无论是项目合作、求职机会还是技术交流，都可以聊聊。
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className="flex flex-wrap gap-4">
             <a href="mailto:hello@digitallab.design" className="btn-primary">
               发送邮件
             </a>

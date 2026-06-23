@@ -1,6 +1,5 @@
 import SectionHeader from '@/components/ui/SectionHeader'
 
-// 个人介绍数据
 const profile = {
   name: 'Ctrl键也有烦恼',
   role: '数字化设计实验室 · 创始人',
@@ -8,7 +7,6 @@ const profile = {
   philosophy: '相信好的设计不只是「好看」，而是能让复杂的数据变得可读、让危险的场景变得可控、让非专业用户也能高效操作。每一像素的背后，都有真实数据和用户故事的支撑。',
 }
 
-// 联系方式
 const contacts = [
   { label: '邮箱', value: 'hello@digitallab.design', href: 'mailto:hello@digitallab.design', icon: 'M1 4.5L7 8.5L13 4.5M1 4.5V11.5H13V4.5' },
   { label: '电话', value: '+86 138-0013-8000', href: 'tel:+8613800138000', icon: 'M3 3.5H5.5L6.5 6.5L4.5 7.5C5.5 9.5 7.5 11.5 9.5 12.5L10.5 10.5L13.5 11.5V14C13.5 14 9 13.5 5.5 10C2 6.5 1.5 3.5 3 3.5Z' },
@@ -16,7 +14,6 @@ const contacts = [
   { label: '微信', value: 'CtrlLab_Design', href: '#', icon: '' },
 ]
 
-// 经验时间线
 const timeline = [
   { year: '2024', title: '智慧矿山数字孪生平台', desc: '主导设计矿山数字孪生三维可视化与实时数据看板系统' },
   { year: '2023', title: '矿山安全监测系统', desc: '设计气体检测、位移监测、人员定位的零延迟预警界面' },
@@ -30,9 +27,9 @@ export default function About() {
     <div>
       {/* 个人介绍区 */}
       <section className="container-site py-24 md:py-36">
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="max-w-2xl">
           {/* 头像占位 */}
-          <div className="w-24 h-24 rounded-full glass-card-hover inner-light-border mx-auto mb-8 flex items-center justify-center">
+          <div className="w-20 h-20 rounded-full glass-card flex items-center justify-center mb-8">
             <span className="text-brand-blue font-mono text-lg font-bold">Ctrl</span>
           </div>
 
@@ -66,18 +63,19 @@ export default function About() {
           tagColor="brand-cyan"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
           {contacts.map((c) => (
             <a
               key={c.label}
               href={c.href}
-              className="glass-card-hover hover-glow inner-light-border p-5 flex items-center gap-4 group"
-              style={{ '--glow-color': 'rgba(10, 132, 255, 0.12)' } as React.CSSProperties}
+              className="glass-card-hover p-5 flex items-center gap-4 group"
             >
-              <div className="w-10 h-10 rounded-xl glass-card-subtle flex items-center justify-center text-brand-blue group-hover:scale-110 transition-transform duration-300">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                  <path d={c.icon} stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+              <div className="w-10 h-10 rounded-xl glass-card-subtle flex items-center justify-center text-brand-blue group-hover:bg-bg-hover transition-all duration-300">
+                {c.icon && (
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d={c.icon} stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
               </div>
               <div>
                 <p className="text-text-tertiary text-[12px] mb-0.5">{c.label}</p>
@@ -97,7 +95,7 @@ export default function About() {
           tagColor="brand-purple"
         />
 
-        <div className="max-w-xl mx-auto space-y-0">
+        <div className="space-y-0 mt-8">
           {timeline.map((t, i) => (
             <div key={t.year + t.title} className="flex gap-6 group">
               {/* 时间线轴 */}
@@ -108,7 +106,7 @@ export default function About() {
                 )}
               </div>
               {/* 内容 */}
-              <div className="glass-card-hover hover-glow inner-light-border p-5 mb-4 flex-1" style={{ '--glow-color': 'rgba(191, 90, 242, 0.10)' } as React.CSSProperties}>
+              <div className="glass-card-hover p-5 mb-4 flex-1">
                 <span className="text-brand-purple text-[12px] font-mono font-semibold mb-1 block">{t.year}</span>
                 <h3 className="text-text-primary text-[15px] font-medium mb-1">{t.title}</h3>
                 <p className="text-text-secondary text-[13px] leading-relaxed">{t.desc}</p>
